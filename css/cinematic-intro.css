@@ -1,0 +1,98 @@
+/* ============================================================
+   STACK HOUSE — FIRE TO STACK / IMMERSIVE INTRO
+   Self-contained additive stylesheet. All legacy site styles,
+   page grids, product cards and checkout remain unchanged.
+   ============================================================ */
+.cinematic-intro{--intro-gold:#f7b928;--intro-cream:#fff4e6;--intro-progress:0;position:relative;isolation:isolate;width:100%;height:100svh;min-height:540px;max-width:none;overflow:clip;background:#080604;color:var(--intro-cream)}
+.cinematic-intro *{box-sizing:border-box}
+.cinematic-intro__stage{position:relative;width:100%;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#362013 0%,#120b07 62%,#070403 100%)}
+/* Native fallback: a tall section with a sticky visual stage.  */
+.cinematic-intro.native-scroll-scene{height:calc(100svh + var(--scroll-extra, 300vh));min-height:0;overflow:clip}
+.cinematic-intro.native-scroll-scene .cinematic-intro__stage{position:sticky;top:0}
+.cinematic-intro__media{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#070503}
+.cinematic-intro__media video,.cinematic-intro__frames{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;filter:saturate(1.1) contrast(1.055)}
+.cinematic-intro__frames{display:none}
+.cinematic-intro.is-frame-mode video{display:none}
+.cinematic-intro.is-frame-mode .cinematic-intro__frames{display:block}
+.cinematic-intro__shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,4,2,.86) 0%,rgba(7,4,2,.60) 21%,rgba(7,4,2,.11) 54%,rgba(7,4,2,.08) 100%),linear-gradient(0deg,#090503 0%,rgba(7,4,2,.08) 19%,transparent 54%,rgba(7,4,2,.40) 100%);pointer-events:none}
+.cinematic-intro__texture{position:absolute;inset:0;z-index:-1;opacity:.23;pointer-events:none;background:radial-gradient(circle at 63% 47%,transparent 12%,rgba(0,0,0,.7) 90%),linear-gradient(115deg,rgba(237,166,55,.05),transparent 38%)}
+.cinematic-intro__topline{position:absolute;top:calc(var(--header-h,76px) + 27px);left:clamp(22px,5vw,94px);right:clamp(22px,5vw,94px);display:flex;align-items:center;gap:15px;z-index:2;font-size:11px;letter-spacing:.23em;font-weight:700;color:rgba(255,242,218,.79)}
+.cinematic-intro__brand-mark{font-family:var(--font-display,'Bricolage Grotesque',sans-serif);font-size:25px;letter-spacing:-.08em;color:var(--intro-cream);border:1px solid rgba(247,185,40,.40);border-radius:9px;padding:4px 9px}
+.cinematic-intro__brand-mark span{color:var(--intro-gold)}
+.cinematic-intro__topline-tail{margin-left:auto;color:rgba(255,246,234,.52);font-size:10px}
+.cinematic-intro__chapters{position:absolute;z-index:2;left:clamp(24px,7vw,130px);top:50%;width:min(680px,72vw);transform:translateY(-45%);min-height:315px;pointer-events:none}
+.cinematic-intro__chapter{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;visibility:hidden;transform:translate3d(0,30px,0);filter:blur(7px);transition:opacity .55s cubic-bezier(.19,1,.22,1),transform .6s cubic-bezier(.19,1,.22,1),filter .5s ease,visibility .55s;will-change:opacity,transform}
+.cinematic-intro__chapter.is-active{opacity:1;visibility:visible;transform:translate3d(0,0,0);filter:blur(0);pointer-events:auto}
+.cinematic-intro__eyebrow{display:flex;align-items:center;gap:13px;color:var(--intro-gold);font-size:12px;font-weight:800;letter-spacing:.22em;margin-bottom:23px}
+.cinematic-intro__tiny-line{display:block;height:1px;width:35px;background:var(--intro-gold);box-shadow:0 0 15px rgba(247,185,40,.6)}
+.cinematic-intro__chapter h2{font-family:var(--font-display,'Bricolage Grotesque',sans-serif);font-weight:900;font-size:clamp(48px,7.2vw,114px);line-height:.92;letter-spacing:-.075em;margin:0 0 24px;max-width:720px;color:var(--intro-cream);text-transform:uppercase;text-wrap:balance;text-shadow:0 10px 44px rgba(0,0,0,.65)}
+.cinematic-intro__chapter h2 em{font-style:normal;color:var(--intro-gold)}
+.cinematic-intro__chapter p{font-size:clamp(14px,1.4vw,20px);font-weight:400;line-height:1.55;color:rgba(255,247,232,.88);margin:0;max-width:440px;text-shadow:0 1px 14px #000}
+.cinematic-intro__chapter--final h2{font-size:clamp(43px,4.1vw,61px);max-width:410px;line-height:.96;letter-spacing:-.065em}
+.cinematic-intro__actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px}
+.cinematic-intro__actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-size:12px;letter-spacing:.04em;font-weight:800;min-height:48px;border-radius:11px;padding:12px 21px;transition:background .2s,transform .2s,border-color .2s,color .2s}
+.cinematic-intro__cta{background:var(--intro-gold);color:#170c04!important;box-shadow:0 7px 30px rgba(244,172,28,.22)}
+.cinematic-intro__cta:hover,.cinematic-intro__cta:focus-visible{background:#ffd35b;transform:translateY(-2px)}
+.cinematic-intro__ghost{color:var(--intro-cream)!important;background:rgba(5,3,2,.3);border:1px solid rgba(255,205,105,.55)}
+.cinematic-intro__ghost:hover,.cinematic-intro__ghost:focus-visible{border-color:var(--intro-gold);background:rgba(30,17,7,.8)}
+.cinematic-intro__actions a:focus-visible,.cinematic-intro__skip:focus-visible{outline:3px solid #ffe5a2;outline-offset:4px}
+.cinematic-intro__bottom{position:absolute;left:clamp(22px,5vw,94px);right:clamp(22px,5vw,94px);bottom:clamp(24px,4.5vh,60px);display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:28px;z-index:3}
+.cinematic-intro__progress{display:grid;grid-template-columns:auto minmax(80px,150px) auto;align-items:center;gap:12px;color:rgba(255,244,226,.82);font-size:10px;font-weight:600;letter-spacing:.17em;white-space:nowrap}
+.cinematic-intro__progress-track{display:block;height:2px;background:rgba(255,242,208,.24);overflow:hidden}
+.cinematic-intro__progress-track>span{display:block;height:100%;background:var(--intro-gold);transform:scaleX(0);transform-origin:left;box-shadow:0 0 15px var(--intro-gold)}
+.cinematic-intro__progress b{color:var(--intro-gold);font-variant-numeric:tabular-nums}
+.cinematic-intro__scroll-cue{display:flex;align-items:center;flex-direction:column;gap:9px;font-size:10px;letter-spacing:.2em;color:#fff0d5}
+.cinematic-intro__scroll-mouse{display:block;width:21px;height:33px;border:1px solid rgba(255,226,170,.75);border-radius:13px;position:relative}
+.cinematic-intro__scroll-mouse>span{display:block;position:absolute;top:7px;left:9px;height:6px;width:2px;background:var(--intro-gold);border-radius:5px;animation:stack-wheel 1.4s ease-in-out infinite}
+@keyframes stack-wheel{0%,100%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:.15}}
+.cinematic-intro__skip{justify-self:end;font-size:11px;font-weight:800;letter-spacing:.13em;color:rgba(255,248,232,.91);text-decoration:none;border-bottom:1px solid rgba(247,185,40,.55);padding:0 1px 9px;white-space:nowrap;transition:color .2s}
+.cinematic-intro__skip:hover{color:var(--intro-gold)}
+.cinematic-intro__side-index{position:absolute;right:19px;top:46%;writing-mode:vertical-rl;font-size:9px;letter-spacing:.22em;color:rgba(255,238,212,.42);z-index:2}
+.cinematic-intro.is-intro-complete .cinematic-intro__scroll-cue{opacity:.15;transition:opacity .4s}
+/* Width-specific art direction: keep the 16:9 food footage intact on phones,
+   where a full-height cover crop would cut off the cook and top bun. */
+@media(max-width:900px){
+ .cinematic-intro__chapters{left:36px;width:min(660px,84vw);top:46%;transform:translateY(-40%)}
+ .cinematic-intro__chapter h2{font-size:clamp(50px,9vw,87px)}
+ .cinematic-intro__chapter--final h2{font-size:clamp(46px,6.0vw,62px);max-width:400px}
+ .cinematic-intro__shade{background:linear-gradient(90deg,rgba(7,4,2,.80),rgba(7,4,2,.24) 80%),linear-gradient(0deg,#090503 0%,transparent 32%,rgba(7,4,2,.36) 100%)}
+ .cinematic-intro__progress{grid-template-columns:minmax(90px,130px) auto}
+ .cinematic-intro__progress-label{display:none}
+}
+@media(max-width:700px){
+ .cinematic-intro,.cinematic-intro__stage{min-height:540px}
+ .cinematic-intro__media{background:radial-gradient(ellipse at 50% 45%,#382216 0%,#140c08 54%,#090503 78%)}
+ .cinematic-intro__media video,.cinematic-intro__frames{object-fit:contain;object-position:50% 38%;height:100%;width:100%}
+ .cinematic-intro__shade{background:linear-gradient(0deg,#070403 0%,rgba(7,4,2,.9) 15%,rgba(7,4,2,.07) 38%,rgba(7,4,2,.12) 70%,rgba(7,4,2,.62) 100%)}
+ .cinematic-intro__topline{top:calc(var(--header-h,68px) + 16px);left:20px;right:20px;font-size:9px;gap:9px;letter-spacing:.14em}
+ .cinematic-intro__brand-mark{font-size:17px;padding:4px 7px}
+ .cinematic-intro__topline-tail{display:none}
+ .cinematic-intro__chapters{left:24px;right:24px;top:auto;bottom:112px;transform:none;width:auto;min-height:207px}
+ .cinematic-intro__chapter h2,.cinematic-intro__chapter--final h2{font-size:clamp(42px,10.8vw,65px);letter-spacing:-.06em;line-height:.95;margin-bottom:13px;max-width:440px}
+ .cinematic-intro__eyebrow{font-size:10px;letter-spacing:.15em;margin-bottom:12px}
+ .cinematic-intro__chapter p{font-size:13px;max-width:310px;line-height:1.4}
+ .cinematic-intro__actions{gap:8px;margin-top:14px}
+ .cinematic-intro__actions a{min-height:44px;padding:10px 12px;font-size:10px}
+ .cinematic-intro__bottom{left:20px;right:20px;bottom:16px;grid-template-columns:1fr auto;align-items:end;gap:12px}
+ .cinematic-intro__scroll-cue{display:none}
+ .cinematic-intro__skip{font-size:10px;padding-bottom:7px}
+ .cinematic-intro__side-index{display:none}
+}
+@media(max-width:380px){
+ .cinematic-intro__chapters{left:17px;right:17px;bottom:98px;min-height:205px}
+ .cinematic-intro__chapter h2,.cinematic-intro__chapter--final h2{font-size:clamp(39px,11.5vw,49px)}
+ .cinematic-intro__chapter p{font-size:12px}
+ .cinematic-intro__actions a{font-size:9px;padding:10px 11px}
+ .cinematic-intro__bottom{left:17px;right:17px}
+ .cinematic-intro__progress{grid-template-columns:90px auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinematic-intro,.cinematic-intro__stage{height:min(100svh,800px);min-height:540px}
+ .cinematic-intro__chapter,.cinematic-intro__chapter.is-active{transition:none!important;transform:none!important;filter:none!important}
+ .cinematic-intro__scroll-mouse>span{animation:none}
+ .cinematic-intro.is-intro-static .cinematic-intro__scroll-cue{display:none}
+}
+
+/* The last few scroll frames melt into the dark editorial section.
+   Overlay exists below the chapter/CTA layers so text remains readable. */
+.cinematic-intro__outro{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 68% 50%,#1b1009,#090503 78%);opacity:var(--intro-outro,0)}

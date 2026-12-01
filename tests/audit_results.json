@@ -1,0 +1,49 @@
+{
+  "local_references": 192,
+  "decoded_images": 31,
+  "video_assets": [
+    {
+      "file": "burger-assembly.mp4",
+      "duration": 10.027,
+      "resolution": "848x480",
+      "codec": "h264"
+    },
+    {
+      "file": "hero-reveal.mp4",
+      "duration": 10.027,
+      "resolution": "1280x720",
+      "codec": "h264"
+    },
+    {
+      "file": "fire-grill.mp4",
+      "duration": 10.027,
+      "resolution": "1280x720",
+      "codec": "h264"
+    },
+    {
+      "file": "burger-assembly-scrub.mp4",
+      "duration": 10.0,
+      "resolution": "848x480",
+      "codec": "h264"
+    },
+    {
+      "file": "location-entrance.mp4",
+      "duration": 10.667,
+      "resolution": "1280x720",
+      "codec": "h264"
+    },
+    {
+      "file": "cheese-melt.mp4",
+      "duration": 10.027,
+      "resolution": "1280x720",
+      "codec": "h264"
+    },
+    {
+      "file": "location-interior.mp4",
+      "duration": 7.458,
+      "resolution": "1280x720",
+      "codec": "h264"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "page": "product",
+    "title": "THE CLASSIC STACK",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "page": "cart",
+    "title": "YOUR CART.",
+    "overflow": false,
+    "cartCount": "3",
+    "countAfterPlus": "4",
+    "drawerOpen": "false",
+    "drawerClosed": "true",
+    "errors": []
+  },
+  {
+    "page": "checkout",
+    "title": "CHECKOUT.",
+    "overflow": false,
+    "startStep": "01\nDELIVERY",
+    "blankErrors": 3,
+    "paymentVisible": 1,
+    "reviewVisible": 1,
+    "reviewTotal": "Subtotal\n$31.97\nDelivery\n$2.99\nEstimated total\n$34.96",
+    "restoredName": "Jamal Test",
+    "errors": []
+  },
+  {
+    "page": "story",
+    "title": "CRAFTED\nWITH FIRE.",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "page": "locations",
+    "title": "COME ON IN.",
+    "overflow": false,
+    "walkProgress": "scaleX(0.55)",
+    "walkSticky": "sticky",
+    "errors": []
+  },
+  {
+    "page": "success",
+    "title": "NO ORDER PLACED.",
+    "overflow": false,
+    "errors": []
+  }
+]

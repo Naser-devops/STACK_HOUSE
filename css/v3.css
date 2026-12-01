@@ -1,0 +1,333 @@
+/* STACK HOUSE V3 — layered over styles.css + v2.css. Loaded last on purpose. */
+
+/* 1 · Contrast: dark button on the gold band had dark text (#221008 on #100a06). */
+.button--dark{color:#fff1dc;background:#120a05;border:1px solid rgba(255,214,120,.38)}
+.button--dark:hover,.button--dark:focus-visible{background:#2a1708;color:#fff}
+.final-cta .button--dark svg{color:var(--gold-light)}
+
+/* 2 · Hero: the photograph dissolves into the page instead of showing as a rectangle.
+   hero-exploded-padded.webp is the approved exploded burger with 200px of blurred, darkened
+   canvas added above and below (the burger sits within ~5% of the original top/bottom edges,
+   so a mask alone dimmed the buns). Width-driven sizing; the extra canvas overflows the hero
+   box symmetrically and is clipped by .hero. Edges are then feathered into the page colour. */
+.hero__photo{display:flex;align-items:center;justify-content:center}
+.hero__photo img{
+  flex:none;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:1650/1329;object-fit:fill;
+  --fx:linear-gradient(90deg,transparent 0,#000 24%,#000 78%,transparent 100%);
+  --fy:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;
+  mask-image:var(--fx),var(--fy);mask-composite:intersect;
+}
+@media(max-width:800px){
+  .hero__photo img{--fx:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+}
+
+/* 3 · Checkout: unavailable payment option reads as unavailable, not broken. */
+.demo-method:has(input:disabled){opacity:.62;cursor:not-allowed}
+.demo-method:has(input:disabled) small{color:#d9c7b4}
+
+/* 4 · Checkout order summary: real line items. */
+.summary-lines{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px;max-height:340px;overflow:auto}
+.summary-line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center}
+.summary-line img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#1c100a}
+.summary-line__info{display:grid;gap:2px;min-width:0}
+.summary-line__info strong{font-size:14px;color:var(--cream)}
+.summary-line__info small{font-size:12px;color:#d2c2b3;line-height:1.35}
+.summary-line b{font-size:14px;color:var(--gold-light);white-space:nowrap}
+
+/* 5 · Page banners: less vertical weight so content starts in the first viewport. */
+.page-banner{padding:118px 0 46px}
+.page-banner h1{font-size:clamp(44px,6vw,80px);margin:14px 0 10px}
+.page-banner--small{padding:108px 0 34px}
+.page-banner--small h1{font-size:clamp(40px,5vw,64px)}
+
+/* 6 · Mobile hero: burger above the headline, never underneath it. */
+@media(max-width:800px){
+  .hero{min-height:900px}
+  .hero__photo{inset:auto;top:72px;left:-28%;width:156%;height:360px}
+  .hero__inner{padding-top:440px}
+  .hero__shade{background:linear-gradient(180deg,transparent 0,transparent 44%,rgba(9,5,3,.9) 55%,#0b0604 72%)}
+}
+
+/* ===== V3 FINAL · Burger assembly: segmented burger on near-black cinematic plate ===== */
+.assembly-section{background:radial-gradient(ellipse 60% 70% at 70% 50%,#1b0f07 0%,#0c0705 70%),#0c0705}
+.assembly-section__backdrop{background:radial-gradient(ellipse 42% 52% at 69% 52%,rgba(244,151,39,.13),transparent 80%)}
+.assembly-stage__glow{background:radial-gradient(ellipse at 50% 52%,rgba(247,164,68,.26),rgba(124,73,22,.08) 50%,transparent 76%);filter:blur(52px)}
+.assembly-stage video{object-fit:contain;filter:none;background:#0c0705;
+ -webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 70%,transparent 100%);
+ mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 70%,transparent 100%)}
+
+/* V3 FINAL — Original Burger Journey restored without cutting its ingredients. */
+.assembly-section{
+  background:radial-gradient(ellipse 50% 72% at 72% 45%,#36210e 0%,#140c08 54%,#090503 100%);
+  isolation:isolate;
+}
+.assembly-stage{overflow:hidden;border-radius:clamp(16px,3vw,32px);min-height:0}
+.assembly-stage video{
+  width:100%;height:100%;background:transparent;object-fit:contain;
+  -webkit-mask-image:none;mask-image:none;filter:saturate(1.09) contrast(1.04);
+}
+.assembly-stage__glow{inset:3% 8%;filter:blur(52px);opacity:.72}
+.assembly-stage__caption{left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 2px 14px #080403}
+/* Dependency-free sticky scroll scene; visually identical progress/state UI. */
+.assembly-section.native-scroll-scene{height:calc(100svh + var(--scroll-extra,2400px));overflow:visible;min-height:0}
+.assembly-section.native-scroll-scene>.assembly-section__inner{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
+.assembly-section.native-scroll-scene>.assembly-section__backdrop{position:absolute;inset:0;pointer-events:none}
+.walkthrough.native-scroll-scene{height:calc(100svh + var(--scroll-extra,3100px));min-height:0}
+.walkthrough.native-scroll-scene>.walkthrough__stage{position:sticky;top:0;height:100svh}
+.motion-native [data-reveal]{transition:opacity .75s ease,translate .75s cubic-bezier(.2,.75,.2,1)}
+.motion-native [data-reveal].is-revealed{opacity:1;translate:0 0}
+.motion-native .hero__copy{animation:stack-hero-in 1s both}
+.motion-native .hero__photo{animation:stack-hero-in 1.2s .12s both}
+@keyframes stack-hero-in{from{opacity:.15;translate:0 24px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.motion-native .hero__copy,.motion-native .hero__photo{animation:none}}
+
+/* ========================================================================
+   STACK HOUSE FINAL POLISH — UX, ACCESSIBILITY, RESPONSIVE, MOTION
+   Deliberately layered last; core catalog/cart scripts remain unchanged.
+   ======================================================================== */
+:root{--gold:#ffbc35;--gold-soft:#ffd978;--ui-ring:rgba(255,201,89,.82)}
+:where(a,button,input,textarea):focus-visible{outline:2px solid var(--ui-ring)!important;outline-offset:3px}
+:where(.button,.category-tab,.add-icon,.icon-button){-webkit-tap-highlight-color:transparent}
+.button--dark{color:#fff1de!important;background:#190d07!important;border-color:#ffc65c!important}
+.button--dark:hover,.button--dark:focus-visible{background:#3b2212!important;color:#fff!important}
+.final-cta{background:linear-gradient(102deg,#ffcc61,#ec9f1a)}
+.final-cta .button--dark{box-shadow:0 12px 32px rgba(22,10,4,.22)}
+.brand{line-height:.85;min-height:44px}
+.brand span,.brand strong{font-weight:800;letter-spacing:-.055em;font-size:inherit;display:block}
+.brand--footer{font-size:27px}
+.hero__shade{pointer-events:none}
+.hero__scroll{transition:color .22s;text-decoration:none}
+.hero__scroll:hover{color:var(--gold-light)}
+/* A restrained cinematic transition connects the assembly's gold studio to the dark reveal. */
+.assembly-section::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:12vh;pointer-events:none;background:linear-gradient(0deg,#090503,transparent)}
+.spotlight--cinematic::before{content:"";position:absolute;left:0;right:0;top:0;z-index:2;height:12%;pointer-events:none;background:linear-gradient(180deg,#090503,transparent)}
+.assembly-section__visual{min-width:0}
+.assembly-section__copy{isolation:isolate}
+.assembly-step{border-left:2px solid transparent;padding:6px 0 6px 10px}
+.assembly-step.is-active{border-left-color:var(--gold-light);color:#fff2dc;text-shadow:0 1px 17px rgba(253,190,83,.18)}
+.assembly-section__line{height:4px;border-radius:20px;overflow:hidden;background:rgba(255,190,80,.18)}
+.assembly-section__line>span{background:linear-gradient(90deg,#d08010,#ffd76a);border-radius:20px}
+.assembly-stage video{z-index:2}
+.assembly-stage__caption{z-index:4}
+.assembly-stage__glow{z-index:0}
+.assembly-stage{background:radial-gradient(ellipse at 50% 50%,rgba(201,113,33,.1),rgba(16,8,5,.03) 76%,transparent);}
+/* Compact, consistent cards and a responsive grid that does not reserve empty rows. */
+.section--menu{min-height:0;padding-top:55px;padding-bottom:clamp(85px,9vw,145px)}
+.product-grid--menu{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.product-grid--menu[data-count="1"]{grid-template-columns:minmax(0,min(100%,380px))}
+.product-grid--menu[data-count="2"]{grid-template-columns:repeat(2,minmax(0,min(100%,380px)))}
+.product-grid--menu[data-count="0"]{display:none}
+.product-card:focus-within{border-color:rgba(255,197,87,.8);box-shadow:0 10px 30px rgba(0,0,0,.34)}
+.product-card__info p{color:#c9b6a6;line-height:1.5}
+.product-card__name{color:#fff1dc;text-decoration:none}
+.product-card__name:hover{color:#ffcf74}
+.product-card__media{background:radial-gradient(circle at center,#3e2414,#160b07)}
+.menu-result-head{margin-bottom:26px}
+.empty-results{padding:40px 24px;border:1px solid rgba(255,181,57,.2);border-radius:16px;background:#1a0f0a}
+/* Gallery single-image treatment: no fictitious alternative angles. */
+.product-gallery__main{display:grid;place-items:center;min-height:490px;box-shadow:0 21px 60px rgba(0,0,0,.22)}
+.product-gallery__main img{max-height:580px;max-width:100%;object-fit:contain}
+.product-gallery__thumbs[hidden]{display:none}
+/* Refined panel surfaces and readable buttons. */
+.cart-drawer{width:min(430px,100vw);transition:transform .48s cubic-bezier(.2,.8,.2,1)}
+.cart-drawer .drawer__heading{background:linear-gradient(180deg,#29180e,#180e09);padding-block:24px}
+.cart-drawer .cart-item__title{color:#ffefd8}
+.cart-drawer .drawer__totals strong{font-size:23px;color:var(--gold-light)}
+.cart-item__remove{color:#dbc5ad;transition:color .2s,transform .2s}
+.cart-item__remove:hover{transform:scale(1.13)}
+.cart-item__body small{display:block;line-height:1.5;color:#cebca8}
+.cart-page{padding-top:44px}
+.cart-layout{gap:clamp(18px,3vw,42px)}
+.cart-item{min-width:0}
+.order-summary{border-radius:18px;padding:clamp(20px,2.5vw,30px)}
+.order-summary h2{letter-spacing:-.045em;margin-bottom:21px}
+.summary-line img{border:1px solid rgba(255,193,73,.12)}
+.summary-line__info strong{line-height:1.25}
+.summary-line__info small{font-weight:500}
+/* Checkout: a clear, navigable three-stage flow with real inline validation. */
+.checkout-page{padding:48px 0 115px}
+.checkout-layout{grid-template-columns:minmax(0,1.5fr) minmax(300px,.92fr);gap:clamp(24px,3vw,48px)}
+.checkout-sidebar{position:sticky;top:calc(var(--header-h) + 24px)}
+.checkout-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 26px;border:0;padding:0;position:relative}
+.checkout-steps::before{content:"";position:absolute;top:23px;height:2px;left:14%;right:14%;background:linear-gradient(90deg,#9f6a22,rgba(237,168,62,.27));z-index:0}
+.checkout-steps span{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1;font-size:14px;color:#bba18c;font-weight:700;letter-spacing:.06em;white-space:normal;text-align:center;opacity:1}
+.checkout-steps span::before{display:none}
+.checkout-steps span i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,186,62,.4);background:#191008;color:#e8d0ad;font:800 14px var(--font-head);box-shadow:0 4px 20px #050302}
+.checkout-steps span b{font:700 12px var(--font-body);letter-spacing:.12em}
+.checkout-steps span.is-active i{background:var(--gold);border-color:#ffdf8a;color:#190a02;box-shadow:0 0 0 6px rgba(255,177,43,.1),0 0 26px rgba(245,175,58,.17)}
+.checkout-steps span.is-done i{background:#4b3117;color:#ffe3a3;border-color:var(--gold)}
+.checkout-steps span.is-active b,.checkout-steps span.is-done b{color:var(--gold-light)}
+.checkout-form{border-radius:22px;padding:clamp(22px,3.2vw,38px);box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.checkout-form__heading{margin-bottom:22px}
+.checkout-form__heading .eyebrow{font-size:11px}
+.checkout-form__heading h2{font:800 clamp(24px,3vw,37px)/1.02 var(--font-head);letter-spacing:-.045em;margin:12px 0}
+.checkout-form__heading>p{font-size:14px;color:#ccb9a6;line-height:1.6}
+.checkout-form .order-mode{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:23px 0 27px}
+.order-mode__option{align-items:center;min-height:94px;cursor:pointer;padding:clamp(12px,1.7vw,20px);gap:12px}
+.order-mode__option span{display:grid;gap:6px;min-width:0}
+.order-mode__option span strong{font-size:16px;color:#fff1de}
+.order-mode__option span small{font-size:11px;color:#cbb8a6}
+.order-mode__option.is-selected{border-color:#ffc656;background:linear-gradient(135deg,#38210e,#231208)}
+.order-mode__option:focus-within{outline:2px solid var(--gold-light);outline-offset:2px}
+.form-grid{gap:16px;margin:12px 0 24px}
+.floating-field{position:relative;display:block;padding-bottom:0!important}
+.floating-field>input,.floating-field>textarea{font-size:15px;min-height:75px;padding:31px 17px 10px!important;margin:0!important;background:#140b08;color:#fff3e2;transition:border-color .2s,box-shadow .2s}
+.floating-field>textarea{min-height:112px}
+.floating-field>span{left:18px;top:24px;color:#d1bcaa}
+.floating-field:focus-within>span{color:var(--gold-light)}
+.floating-field>input[aria-invalid="true"],.floating-field>textarea[aria-invalid="true"]{border-color:#ff8f80;box-shadow:0 0 0 2px rgba(255,104,97,.08)}
+.field-error{display:block;min-height:0;margin:0;color:#ffb2a8!important;font:500 12px/1.5 var(--font-body);letter-spacing:0}
+.field-error:not(:empty){padding:6px 3px 2px}
+.checkout-form__actions{display:flex;gap:12px;margin-top:24px}
+.checkout-form__actions .button{min-height:48px;text-align:center}
+.checkout-form__actions button:first-child{flex:.6}
+.checkout-form__actions button:last-child{flex:1.4}
+.demo-method{padding:22px 19px;min-height:104px}
+.demo-method>span{display:grid;grid-template-columns:30px 1fr;gap:3px 13px;align-items:start}
+.demo-method>span svg{grid-row:1 / span 2}
+.demo-method.is-unavailable{opacity:.60}
+.demo-method strong{font-size:16px}
+.review-details{background:#190f0a;border:1px solid rgba(251,188,69,.18);border-radius:15px;padding:20px;margin:20px 0 24px}
+.review-details h3{font:800 19px var(--font-head);color:#ffcf6c;margin:0 0 14px}
+.review-details dl{margin:0 0 15px;display:grid;gap:9px}
+.review-details dl>div{display:grid;grid-template-columns:94px minmax(0,1fr);gap:12px;overflow-wrap:anywhere;font-size:13px;padding:7px 0;border-bottom:1px solid rgba(255,200,108,.09)}
+.review-details dt{color:#baa28d}.review-details dd{margin:0;color:#fff1de}
+.review-details .text-link{border:0;background:none;color:var(--gold-light);cursor:pointer;padding:6px 0;font-size:13px}
+.review-list{margin-top:20px}.review-list small{display:block;color:#cdbba6;line-height:1.6}
+.review-list--total>div:last-child{font-size:20px;font-weight:800}
+.notice-box{font-size:14px;line-height:1.65}
+/* Better story rhythm; transitions remain additive and do not block content. */
+.story-hero__body{max-width:960px}
+.editorial-grid{gap:clamp(24px,4vw,82px)}
+.story-cheese{background:linear-gradient(135deg,#1c0f09,#090503)}
+.story-cheese .cinema-media{overflow:hidden;border-radius:22px;box-shadow:0 26px 75px rgba(0,0,0,.4)}
+.story-cheese video{width:100%;height:100%;object-fit:cover}
+.story-strip__copy .button{margin-top:25px}
+/* Location footage: deliberately art-directed midpoint bridge; no fake continuous take. */
+.walkthrough__interlude{background:radial-gradient(ellipse at 50% 48%,#2b1609,#070302 65%)}
+.walkthrough__interlude span{text-shadow:0 2px 40px rgba(222,143,49,.25)}
+.walkthrough__final{background:linear-gradient(90deg,rgba(6,3,2,.70),rgba(6,3,2,.12));padding:22px 26px;border-left:2px solid var(--gold);border-radius:0 15px 15px 0}
+.walkthrough__final p{max-width:500px}
+.walkthrough__media video{object-position:50% 49%}
+.location-body{gap:clamp(25px,4vw,70px)}
+/* Responsive design: protect tap targets and stacking without rightward overflow. */
+@media(max-width:1100px){
+  .checkout-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.78fr);gap:22px}
+  .summary-line{grid-template-columns:46px 1fr;gap:9px}.summary-line b{grid-column:2}
+  .summary-line img{width:46px;height:46px}
+}
+@media(max-width:800px){
+  .checkout-layout{grid-template-columns:1fr;max-width:680px;margin:auto}
+  .checkout-sidebar{position:static}
+  .checkout-page{padding:28px 0 80px}
+  .assembly-section.native-scroll-scene>.assembly-section__inner{display:flex;flex-direction:column;justify-content:center}
+  .assembly-step{border-left:0;border-bottom:2px solid transparent;padding:3px}
+  .assembly-step.is-active{border-bottom-color:var(--gold-light);transform:none}
+  .walkthrough__final{max-width:calc(100% - 40px)}
+  .product-grid--menu[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:510px){
+  .hero{min-height:820px}
+  .product-grid--menu[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+  .product-grid--menu[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checkout-form{padding:20px 16px}
+  .checkout-form .order-mode{gap:8px}
+  .order-mode__option{gap:5px;padding:11px 8px;min-height:84px}
+  .order-mode__option svg{width:20px}
+  .order-mode__option span strong{font-size:13px}
+  .order-mode__option span small{font-size:10px;line-height:1.3}
+  .checkout-steps span i{width:40px;height:40px}
+  .checkout-steps::before{top:20px}
+  .checkout-steps span b{font-size:10px}
+  .form-grid{grid-template-columns:1fr;gap:15px}
+  .form-grid__full{grid-column:auto}
+  .checkout-form__actions{gap:8px}
+  .checkout-form__actions .button{font-size:12px;padding-inline:10px}
+  .summary-line{grid-template-columns:50px minmax(0,1fr) auto}
+  .summary-line b{grid-column:auto;font-size:12px}
+  .summary-line img{height:50px;width:50px}
+  .walkthrough__final{left:15px;right:15px;max-width:none;padding:14px 15px}
+  .walkthrough__final h2{font-size:clamp(39px,10vw,59px)}
+  .assembly-section.native-scroll-scene>.assembly-section__inner{padding-top:73px;padding-bottom:15px}
+}
+@media(max-width:360px){
+  .hero__copy{max-width:100%}.hero h1{font-size:clamp(43px,12vw,60px)}
+  .product-card__info{padding:9px}
+  .product-card__name{font-size:14px}
+  .checkout-steps span b{font-size:9px}
+  .checkout-form__actions .button{font-size:11px}
+  .order-mode__option span small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-card,.product-card *,[data-reveal],.button{transition-duration:0s!important;animation:none!important}
+  .assembly-section:not(.native-scroll-scene){min-height:100svh}
+}
+/* Touch-friendly real video frame sequence, smoothly controlled by scroll position. */
+.assembly-stage__mobile-sequence{display:none;position:absolute;z-index:2;width:100%;height:100%;object-fit:contain;inset:0}
+.assembly-section.is-frame-mode .assembly-stage video{display:none!important}
+.assembly-section.is-frame-mode .assembly-stage__mobile-sequence{display:block}
+/* Flying gold cart feedback: decorative only, never controls cart state. */
+.cart-fly-spark{position:fixed;z-index:1800;width:13px;height:13px;border-radius:50%;background:#ffcc58;box-shadow:0 0 20px rgba(255,188,55,.9);pointer-events:none}
+@media(max-width:510px){.hero{min-height:900px}.hero__scroll{bottom:21px}}
+@media(min-width:511px) and (max-width:800px){.hero{min-height:950px}}
+/* Checkout on phones: action stepper & form before the price breakdown. */
+@media(max-width:800px){.checkout-flow{order:1}.checkout-sidebar{order:2}}
+
+/* ==============================================================
+   THE HOUSE STANDARD — a quiet chapter after the grilling intro.
+   No repeated burger hero photo or repeated opening headline.
+   The independent BURGER ASSEMBLY scroll film below is preserved.
+   ============================================================== */
+.house-manifesto{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(650px,81svh,980px);padding:clamp(115px,14svh,184px) 0 104px;background:linear-gradient(160deg,#090503 3%,#1b0f09 57%,#090503 100%);color:#fff4df}
+.house-manifesto::before{content:"";position:absolute;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 44% 44% at 72% 43%,rgba(220,126,18,.16),transparent 72%),radial-gradient(ellipse 50% 50% at 12% 80%,rgba(139,69,14,.10),transparent 75%)}
+.house-manifesto__halo{position:absolute;right:3%;top:9%;width:38vw;aspect-ratio:1;z-index:-1;border-radius:50%;border:1px solid rgba(255,186,64,.07);box-shadow:0 0 0 70px rgba(250,179,47,.012),0 0 0 150px rgba(250,179,47,.009);pointer-events:none}
+.house-manifesto__layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(36px,6vw,100px);align-items:center}
+.house-manifesto__main{min-width:0}
+.house-manifesto__main .eyebrow{display:inline-flex;gap:12px;align-items:center;color:#f8bc4c;font-size:12px;letter-spacing:.18em}
+.house-manifesto h1{font-size:clamp(54px,6.5vw,108px);line-height:.91;letter-spacing:-.072em;max-width:940px;margin:27px 0 28px;text-wrap:balance}
+.house-manifesto h1 em{font-style:normal;color:#ffc03d}
+.house-manifesto__main>p{font-size:clamp(15px,1.25vw,18px);color:#dfc8b1;line-height:1.75;max-width:560px;margin:0 0 34px}
+.house-manifesto__main .button-row{display:flex;flex-wrap:wrap;gap:14px}
+.house-manifesto__aside{position:relative;min-width:0;padding:37px clamp(20px,3vw,43px);border:1px solid rgba(255,194,86,.21);border-radius:21px;background:linear-gradient(150deg,rgba(54,31,14,.56),rgba(18,10,6,.7));box-shadow:0 30px 90px rgba(0,0,0,.23);backdrop-filter:blur(12px)}
+.house-manifesto__seal{display:inline-flex;font:900 clamp(40px,5vw,69px)/1 var(--font-head);letter-spacing:-.11em;color:#f5e3c5;margin-bottom:15px}
+.house-manifesto__seal span{color:#ffbc38}
+.house-manifesto__aside>div{display:flex;flex-direction:column;gap:3px;border-top:1px solid rgba(242,189,86,.17);padding:19px 0}
+.house-manifesto__index{color:#f5b849;font-size:10px;font-weight:800;letter-spacing:.17em}
+.house-manifesto__aside strong{font-family:var(--font-head);font-size:clamp(21px,2vw,29px);letter-spacing:-.04em}
+.house-manifesto__aside small{font-size:13px;color:#cbb5a3}
+.house-manifesto__lower{position:absolute;left:clamp(17px,5vw,92px);right:clamp(17px,5vw,92px);bottom:31px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:.19em;color:#a98c70}
+.house-manifesto__lower::before{content:"";position:absolute;left:0;right:0;top:-22px;height:1px;background:linear-gradient(90deg,rgba(255,200,97,.35),transparent)}
+/* Preserve and dignify the original full-frame burger-build section. */
+.assembly-section{scroll-margin-top:var(--header-h,76px)}
+.assembly-stage{background:radial-gradient(ellipse at 50% 50%,rgba(210,130,34,.20),rgba(18,11,5,.12) 64%,transparent 86%)}
+.assembly-stage video{object-fit:contain;object-position:center;max-width:100%}
+.assembly-section__copy .eyebrow{letter-spacing:.18em}
+/* Sparse menu categories are intentionally centered rather than left-stranded. */
+.product-grid--menu[data-count="1"],.product-grid--menu[data-count="2"]{justify-content:center;justify-items:stretch}
+.product-grid--menu[data-count="1"]{grid-template-columns:minmax(0,380px)}
+.product-grid--menu[data-count="2"]{grid-template-columns:repeat(2,minmax(0,380px))}
+/* Strong focus and convenient anchor navigation without forced wheel hijacking. */
+:where(.house-manifesto,.story-strip,.assembly-section,.section,.walkthrough){scroll-margin-top:var(--header-h,76px)}
+@media(max-width:900px){
+ .house-manifesto{padding-top:calc(var(--header-h,76px) + 75px)}
+ .house-manifesto__layout{grid-template-columns:minmax(0,1fr)}
+ .house-manifesto__aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}
+ .house-manifesto__seal{grid-column:1/-1;margin-bottom:0}
+ .house-manifesto__aside>div{border-top:1px solid rgba(242,189,86,.17);min-width:0}
+ .house-manifesto h1{max-width:780px}
+}
+@media(max-width:600px){
+ .house-manifesto{min-height:0;padding-top:calc(var(--header-h,68px) + 64px);padding-bottom:90px}
+ .house-manifesto__layout{gap:45px}
+ .house-manifesto h1{font-size:clamp(47px,11.5vw,70px);margin:18px 0 22px}
+ .house-manifesto__main>p{font-size:14px;line-height:1.65}
+ .house-manifesto__aside{grid-template-columns:1fr;padding:18px 24px;gap:0}
+ .house-manifesto__aside>div{padding:12px 0}
+ .house-manifesto__seal{font-size:49px;margin:5px 0 12px}
+ .house-manifesto__lower{font-size:9px;letter-spacing:.08em;bottom:24px}
+ .house-manifesto__lower span:last-child{display:none}
+ .product-grid--menu[data-count="1"]{grid-template-columns:minmax(0,min(100%,340px))}
+ .product-grid--menu[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.house-manifesto *{animation:none!important}}

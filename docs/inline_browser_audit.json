@@ -1,0 +1,27 @@
+[
+  {
+    "page": "home",
+    "title": "STACKED\nRIGHT.\nSERVED\nHOT.",
+    "fullWidth": 1440,
+    "width": 1440,
+    "sectionCount": 8,
+    "linkCount": 38,
+    "assemblyNative": true,
+    "walkNative": null,
+    "stepper": null,
+    "cartCount": "0",
+    "assemblyMid": "47%",
+    "assemblyDiag": {
+      "scrollY": 3685,
+      "offsetTop": 2335,
+      "top": -1350.15625,
+      "height": 3780,
+      "offsetHeight": 3780,
+      "innerHeight": 900,
+      "cssPosition": "sticky",
+      "bodyScrollHeight": 8742,
+      "documentScrollHeight": 8742
+    },
+    "pageerrors": []
+  }
+]
